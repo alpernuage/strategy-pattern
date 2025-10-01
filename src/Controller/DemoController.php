@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Service\Match\AnalyseMatchService;
+use App\Service\Pattern\AnalysePatternService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -10,7 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DemoController extends AbstractController
 {
     public function __construct(
-        private readonly AnalyseMatchService $analyseMatchService
+        private readonly AnalysePatternService $analysePatternService
     ) {
     }
 
@@ -30,7 +30,7 @@ final class DemoController extends AbstractController
         // Analyse de chaque céréal en utilisant des if/else
         foreach ($cereals as $cereal) {
             try {
-                $analyse = $this->analyseMatchService->analyserCereal($cereal);
+                $analyse = $this->analysePatternService->analyserCereal($cereal);
                 $analyses[] = [
                     'cereal' => $cereal,
                     'analyse' => $analyse,
@@ -44,7 +44,7 @@ final class DemoController extends AbstractController
                 ];
             }
         }
-//dd($analyses);
+
         return $this->render('demo/if.html.twig', [
             'analyses' => $analyses,
             'method' => 'if/else',
