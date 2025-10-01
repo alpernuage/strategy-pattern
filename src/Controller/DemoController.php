@@ -45,7 +45,7 @@ final class DemoController extends AbstractController
             }
         }
 
-        return $this->render('demo/if.html.twig', [
+        return $this->render('demo/index.html.twig', [
             'analyses' => $analyses,
             'method' => 'if/else',
         ]);
